@@ -176,20 +176,17 @@ group by 1 ;
 ### 10.Find each year and the average numbers of content release in India on netflix. 
 return top 5 year with highest avg content release!
 
+### 10. Find the Top 5 Years with the Highest Netflix Content Releases in India
+
 ```sql
-select *,
-(num_of_content/sum(num_of_content) over())*100 as avg_content_per_year
-from
-	(select  extract(year from cast(date_added as date)) as release_year,
-	count(*) as num_of_content
-	
-	
-	from netflix
-	where country like '%India%'
-	group by 1
-	order by 1) t
-order by 2 desc
-limit 5;
+SELECT
+    EXTRACT(YEAR FROM CAST(date_added AS DATE)) AS release_year,
+    COUNT(*) AS content_count
+FROM netflix
+WHERE country LIKE '%India%'
+GROUP BY 1
+ORDER BY content_count DESC
+LIMIT 5;
 ```
 
 **Objective:** Calculate and rank years by the average number of content releases by India.
