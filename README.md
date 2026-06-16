@@ -212,17 +212,14 @@ where director is null;
 ### 13. Find How Many Movies Actor 'Salman Khan' Appeared in the Last 10 Years
 
 ```sql
-select *
-from netflix
-where release_year in   (select 
-						coalesce (release_year ,0)
-						from netflix
-						group by 1
-						order by 1 desc
-						limit 10
-						)       
-
-						and casts like '%Salman Khan%';
+SELECT *
+FROM netflix
+WHERE casts LIKE '%Salman Khan%'
+AND release_year >=
+(
+SELECT MAX(release_year)-10
+FROM netflix
+);
 ```
 
 **Objective:** Count the number of movies featuring 'Salman Khan' in the last 10 years.
