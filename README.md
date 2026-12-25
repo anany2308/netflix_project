@@ -132,12 +132,12 @@ where cast(split_part(duration,' ', 1) as int)= (select
 select *
 from netflix 
 where coalesce(extract(year from cast(date_added as date)),0) in (select 
-																coalesce(extract(year from cast(date_added as date)),0)
-																from netflix
-																group by 1
-																order by 1 desc
-																limit 5
-																);
+												coalesce(extract(year from cast(date_added as date)),0)
+												from netflix
+												group by 1
+												order by 1 desc
+												limit 5
+												);
 
 ```
 
