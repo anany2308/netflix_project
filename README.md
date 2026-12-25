@@ -120,8 +120,8 @@ limit 5;
 select *
 from netflix 
 where cast(split_part(duration,' ', 1) as int)= (select 
-											     max(cast(split_part(duration,' ', 1) as int)) as maximum_duration
-											     from netflix);
+								max(cast(split_part(duration,' ', 1) as int)) as maximum_duration
+							   from netflix);
 ```
 
 **Objective:** Find the movie with the longest duration.
